@@ -136,19 +136,19 @@ p{margin:0}
 .ring__dot{fill:var(--gold-l);filter:drop-shadow(0 0 6px rgba(236,213,148,.9))}
 .ring__dot--sm{fill:#7FE0B5;filter:drop-shadow(0 0 5px rgba(127,224,181,.9))}
 @keyframes spin{to{transform:translateZ(-40px) rotate(360deg)}}
-.art__arch,.art__frame{left:19%;right:19%;top:7%;bottom:9%;border-radius:999px 999px 34px 34px}
+.art__arch,.art__frame{left:11%;right:11%;top:7%;bottom:9%;border-radius:999px 999px 34px 34px}
 .art__frame{border:1px solid rgba(236,213,148,.45);transform:translate(20px,18px) translateZ(0)}
 .art__arch{overflow:hidden;transform:translateZ(50px);box-shadow:0 50px 90px -30px rgba(0,0,0,.75);background:var(--navy-800);clip-path:inset(100% 0 0 0 round 999px 999px 34px 34px);animation:archReveal 1.6s .35s var(--ease) forwards}
 @keyframes archReveal{to{clip-path:inset(0 0 0 0 round 999px 999px 34px 34px)}}
-.art__arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.18);animation:artZoom 2.8s .35s var(--ease) forwards}
-@keyframes artZoom{to{transform:scale(1.04)}}
-.art__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,18,35,0) 45%,rgba(7,18,35,.65)),linear-gradient(0deg,rgba(26,53,97,.25),rgba(26,53,97,.25))}
+.art__arch img{width:100%;height:100%;object-fit:cover;object-position:85% 50%;transform-origin:70% 60%;transform:scale(1.16);animation:artZoom 2.8s .35s var(--ease) forwards}
+@keyframes artZoom{to{transform:scale(1.02)}}
+.art__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,18,35,0) 55%,rgba(7,18,35,.55)),linear-gradient(0deg,rgba(26,53,97,.08),rgba(26,53,97,.08))}
 .art__ecg{left:-4%;width:108%;top:54%;height:88px;transform:translateZ(90px);overflow:visible}
 .art__ecg path{fill:none;stroke-linejoin:round;stroke-linecap:round}
 .ecg-base{stroke:rgba(236,213,148,.28);stroke-width:1.4}
 .ecg-run{stroke:var(--gold-l);stroke-width:2.4;stroke-dasharray:170 1000;stroke-dashoffset:1000;filter:drop-shadow(0 0 6px rgba(236,213,148,.9));animation:ecgRun 3.2s linear infinite}
 @keyframes ecgRun{from{stroke-dashoffset:1000}to{stroke-dashoffset:-170}}
-.art__waves{left:2%;bottom:5%;width:38%;height:22%;fill:url(#goldGrad);transform:translateZ(120px);filter:drop-shadow(0 14px 24px rgba(0,0,0,.45));animation:wavesFloat 7s ease-in-out infinite}
+.art__waves{left:-3%;bottom:4%;width:38%;height:22%;fill:url(#goldGrad);transform:translateZ(120px);filter:drop-shadow(0 14px 24px rgba(0,0,0,.45));animation:wavesFloat 7s ease-in-out infinite}
 @keyframes wavesFloat{50%{translate:6px -8px}}
 .art__badge{right:3%;top:9%;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:rgba(11,24,48,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);transform:translateZ(140px);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
 .art__badge-text{position:absolute;inset:0;width:100%;height:100%;animation:spinFlat 22s linear infinite}
