@@ -647,3 +647,71 @@ section{position:relative}
   .conv__check input{height:52px}
   .conv__check .btn{width:100%}
 }
+
+/* ---------- Mobile: tudo centralizado ---------- */
+@media (max-width:760px){
+  .hero__content,.section-head,.manifesto__grid,.pillar,.duo__body,.duo__card--dark,.monitor__detail,.sonar__content,.journey__sticky,.jstep,.space__head,.conv__copy,.faq__grid > div:first-child,.qa,.contact__info,.contact__list li,.finale__inner,.footer__grid,.tri__step,.tri__done{text-align:center}
+  .section-head,.hero__content,.hero__lead,.faq__aside,.space__head > p,.jstep p,.conv__check{margin-inline:auto}
+  .hero__ctas{flex-direction:column;justify-content:center;gap:22px}
+  .hero__art{justify-self:center}
+
+  .manifesto__grid > .eyebrow{justify-self:center}
+  .pillars{justify-items:center}
+
+  .duo__card--dark,.monitor__detail,.sonar__content{display:flex;flex-direction:column;align-items:center}
+  .duo__card--dark .btn,.monitor__detail .btn{align-self:center}
+  .duo__card--photo{justify-items:center}
+  .ticks{justify-items:center}
+  .ticks li{justify-content:center;text-align:left}
+  .duo__stats{text-align:center}
+  .duo__waves{right:50%;transform:translateX(50%)}
+
+  .monitor__tabs,.monitor__detail .md-tags{justify-content:center}
+  .monitor__hud{justify-content:center;gap:18px}
+
+  .sonar__tabs{justify-content:center;width:100%}
+  .sonar__tabs button{margin:0 9px}
+  .sonar__list{width:100%}
+  .sonar__list li{flex-direction:column;justify-content:center;text-align:center}
+  .sonar__readout{justify-content:center;gap:22px}
+
+  .journey__sticky{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 16px}
+  .journey__sticky .eyebrow{margin-bottom:0}
+  .journey__sticky h2{font-size:1.35rem;max-width:300px}
+  .dial{width:104px}
+  .dial__center b{font-size:1.9rem}
+  .jstep{padding:30px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .jstep::before{left:50%;top:-6px;transform:translateX(-50%)}
+
+  .space__head{justify-items:center}
+  .space__head > p{justify-self:center}
+  .space__foot{justify-content:center}
+  .space__progress{display:none}
+
+  .conv__grid{justify-items:center;gap:40px}
+  .conv__big{justify-content:center;text-align:center}
+  .conv__msg{text-align:center}
+
+  .faq__grid{gap:40px}
+  .qa summary{text-align:center;justify-content:center;flex-direction:column;gap:12px}
+  .qa p{padding:0 0 26px}
+
+  .contact__ctas{justify-content:center}
+  .contact__grid{justify-items:stretch}
+
+  .footer__grid{flex-direction:column;justify-content:center}
+
+  .mobile-menu{align-items:center;text-align:center}
+  .mobile-menu .btn{align-self:center}
+
+  .tri__step legend{padding-right:0;width:100%}
+  .opts--chips{justify-content:center}
+  .seg{margin-inline:auto}
+  .field--conv{margin-inline:auto}
+  .field label{text-align:center}
+  .field input,.field textarea{text-align:center}
+  .consent{justify-content:center;text-align:left}
+  .tri__error{text-align:center}
+  .tri__side{text-align:center;align-items:center}
+  .tri__ecg{width:100%}
+}
