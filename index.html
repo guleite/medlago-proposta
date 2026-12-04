@@ -69,45 +69,50 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero__photo">
-    <img src="assets/img/recepcao.jpg" alt="Recepção da MedLago com parede verde e logo dourado" fetchpriority="high">
-    <div class="hero__photo-shade"></div>
-  </div>
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow eyebrow--light">Cardiologia · Lago Sul</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Cuidar do coração</span></span>
+        <span class="line"><span>é encontrar o</span></span>
+        <span class="line"><span><em>ritmo certo.</em></span></span>
+      </h1>
+      <p class="hero__lead">Consultas, exames do coração e ultrassonografia em um espaço acolhedor no Gilberto Salomão.</p>
+      <div class="hero__ctas">
+        <button class="btn btn--gold js-open-form" type="button">Agendar pelo WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a href="#cardiologia" class="hero__link">Conhecer os exames</a>
+      </div>
+    </div>
 
-  <canvas class="hero__ecg" id="heroEcg" aria-hidden="true"></canvas>
-
-  <div class="hero__content">
-    <p class="eyebrow eyebrow--light"><span class="live-dot"></span> Cardiologia · Gilberto Salomão · Lago Sul</p>
-    <h1 class="hero__title">
-      <span class="line"><span>Cuidar do coração</span></span>
-      <span class="line"><span>é encontrar o</span></span>
-      <span class="line"><span><em>ritmo certo.</em></span></span>
-    </h1>
-    <p class="hero__lead">Consultas e exames cardiológicos, ultrassonografia e avaliação pré-operatória em um espaço amplo e acolhedor. Agende na mesma semana e receba seus resultados em até 72 horas.</p>
-    <div class="hero__ctas">
-      <button class="btn btn--gold js-open-form" type="button">Agendar pelo WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <a href="#cardiologia" class="btn btn--ghost-light">Conhecer os exames</a>
+    <div class="hero__art" id="heroArt" aria-hidden="true">
+      <div class="art__stage" id="artStage">
+        <svg class="art__rings" viewBox="0 0 500 500">
+          <circle cx="250" cy="250" r="244" class="ring ring--dash"/>
+          <circle cx="250" cy="250" r="206" class="ring"/>
+          <circle cx="250" cy="6" r="4" class="ring__dot"/>
+          <circle cx="44" cy="250" r="2.5" class="ring__dot ring__dot--sm"/>
+        </svg>
+        <div class="art__frame"></div>
+        <div class="art__arch">
+          <img src="assets/img/equipe.jpg" alt="" fetchpriority="high">
+          <div class="art__shade"></div>
+        </div>
+        <svg class="art__ecg" viewBox="0 0 600 120" preserveAspectRatio="none">
+          <path class="ecg-base" pathLength="1000" d="M0 70 H210 L222 70 Q232 56 242 70 L262 70 L270 82 L282 10 L294 108 L302 70 L322 70 Q340 50 358 70 H600"/>
+          <path class="ecg-run" pathLength="1000" d="M0 70 H210 L222 70 Q232 56 242 70 L262 70 L270 82 L282 10 L294 108 L302 70 L322 70 Q340 50 358 70 H600"/>
+        </svg>
+        <svg class="art__waves"><use href="#waves"/></svg>
+        <div class="art__badge">
+          <svg viewBox="0 0 100 100" class="art__badge-text">
+            <defs><path id="badgeCircle" d="M50 50 m-37 0 a37 37 0 1 1 74 0 a37 37 0 1 1 -74 0"/></defs>
+            <text><textPath href="#badgeCircle">CARDIOLOGIA · LAGO SUL · MEDLAGO · </textPath></text>
+          </svg>
+          <svg class="art__badge-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 5 6.4 5c2 0 3.3 1.1 4 2.2h3.2C14.3 6.1 15.6 5 17.6 5 21 5 23 8.4 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg>
+        </div>
+      </div>
     </div>
   </div>
-
-  <aside class="monitor-card" aria-label="Indicador de prazo">
-    <div class="monitor-card__top">
-      <span class="monitor-card__label">Prazo MedLago</span>
-      <svg class="monitor-card__heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 5 6.4 5c2 0 3.3 1.1 4 2.2h3.2C14.3 6.1 15.6 5 17.6 5 21 5 23 8.4 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg>
-    </div>
-    <div class="monitor-card__value"><span class="js-count" data-to="72">0</span><small>h</small></div>
-    <p>no máximo, entre o agendamento e o seu resultado.</p>
-    <svg class="monitor-card__trace" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 26 H52 L60 26 L66 8 L74 36 L80 20 L86 26 H128 L136 26 L142 8 L150 36 L156 20 L162 26 H200"/></svg>
-  </aside>
-
-  <div class="status-chip" id="statusChip">
-    <span class="status-chip__dot"></span>
-    <span class="status-chip__text">Seg a Sex · 9h às 18h</span>
-  </div>
-
-  <a href="#manifesto" class="hero__scroll" aria-label="Rolar">
-    <span>role</span><i></i>
-  </a>
 </section>
 
 <!-- ============ TICKER ============ -->

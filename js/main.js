@@ -59,8 +59,10 @@
     const { d, h } = brasiliaNow();
     const open = d >= 1 && d <= 5 && h >= 9 && h < 18;
     const chip = $('#statusChip');
-    chip.classList.toggle('is-open', open);
-    $('.status-chip__text', chip).textContent = open ? 'Aberto agora · até 18h' : 'Seg a Sex · 9h às 18h';
+    if (chip) {
+      chip.classList.toggle('is-open', open);
+      $('.status-chip__text', chip).textContent = open ? 'Aberto agora · até 18h' : 'Seg a Sex · 9h às 18h';
+    }
     const on = $('#openNow');
     on.classList.toggle('is-open', open);
     on.textContent = open ? 'aberto agora' : 'fechado agora';
@@ -92,6 +94,7 @@
   /* ---------------- Hero ECG → lake waves ---------------- */
   (function heroEcg() {
     const cv = $('#heroEcg');
+    if (!cv) return;
     const ctx = cv.getContext('2d');
     let W, H, dpr, mouseX = -999, mouseY = -999, amp = 1;
     function size() {
@@ -163,6 +166,19 @@
       requestAnimationFrame(draw);
     }
     draw();
+  })();
+
+  /* ---------------- Hero art: 3D tilt ---------------- */
+  (function heroTilt() {
+    const stage = $('#artStage'), hero = $('.hero');
+    if (!stage || reduce || matchMedia('(hover: none)').matches) return;
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      stage.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
+      stage.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+    });
+    hero.addEventListener('pointerleave', () => { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
   })();
 
   /* ---------------- Manifesto fill text ---------------- */
