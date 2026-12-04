@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedLago · Cardiologia e Exames no Lago Sul</title>
+<meta name="description" content="MedLago — cardiologia, exames cardiológicos, ultrassonografia e risco cirúrgico no Gilberto Salomão, Lago Sul, Brasília. Agendamento na mesma semana e resultados em até 72h.">
+<meta name="theme-color" content="#0B1830">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1830'/%3E%3Cpath d='M10 26c8-2 12-9 18-9s6 9 12 9 9-5 14-6' stroke='%23D9B45A' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 36c8-2 12-9 18-9s6 9 12 9 9-5 14-6' stroke='%23D9B45A' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M10 46c8-2 12-9 18-9s6 9 12 9 9-5 14-6' stroke='%23D9B45A' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SVG defs: logo waves + lake ripple filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="waves" viewBox="0 0 120 64">
+      <path d="M2 22 C14 20 24 8 38 6 C50 4 52 18 62 20 C72 22 80 12 92 14 C100 15 108 20 118 26 C108 24 100 21 92 21 C80 21 74 30 62 29 C48 28 48 14 38 14 C26 14 16 22 2 22Z"/>
+      <path d="M2 38 C14 36 24 24 38 22 C50 20 52 34 62 36 C72 38 80 28 92 30 C100 31 108 36 118 42 C108 40 100 37 92 37 C80 37 74 46 62 45 C48 44 48 30 38 30 C26 30 16 38 2 38Z"/>
+      <path d="M2 54 C14 52 24 40 38 38 C50 36 52 50 62 52 C72 54 80 44 92 46 C100 47 108 52 118 58 C108 56 100 53 92 53 C80 53 74 62 62 61 C48 60 48 46 38 46 C26 46 16 54 2 54Z"/>
+    </symbol>
+    <filter id="ripple" x="0" y="0" width="100%" height="100%">
+      <feTurbulence id="rippleTurb" type="fractalNoise" baseFrequency="0.006 0.06" numOctaves="2" seed="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F1D88E"/><stop offset=".55" stop-color="#D2A548"/><stop offset="1" stop-color="#A97F28"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Scroll progress as heartbeat line -->
+<div class="pulse-progress" aria-hidden="true"><span></span><i></i></div>
+
+<!-- ============ HEADER ============ -->
+<header class="nav" id="nav">
+  <a href="#topo" class="brand" aria-label="MedLago — início">
+    <svg class="brand__mark"><use href="#waves"/></svg>
+    <span class="brand__word">MEDLAGO</span>
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="#cardiologia">Cardiologia</a>
+    <a href="#ultrassom">Ultrassom</a>
+    <a href="#jornada">Como funciona</a>
+    <a href="#espaco">O espaço</a>
+    <a href="#convenios">Convênios</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button class="btn btn--gold btn--sm js-open-form" type="button">
+    <span class="dot-beat"></span> Agendar
+  </button>
+  <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#cardiologia">Cardiologia</a>
+  <a href="#ultrassom">Ultrassom</a>
+  <a href="#jornada">Como funciona</a>
+  <a href="#espaco">O espaço</a>
+  <a href="#convenios">Convênios</a>
+  <a href="#contato">Contato</a>
+  <button class="btn btn--gold js-open-form" type="button">Agendar pelo WhatsApp</button>
+</div>
+
+<main id="topo">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__photo">
+    <img src="assets/img/recepcao.jpg" alt="Recepção da MedLago com parede verde e logo dourado" fetchpriority="high">
+    <div class="hero__photo-shade"></div>
+  </div>
+
+  <canvas class="hero__ecg" id="heroEcg" aria-hidden="true"></canvas>
+
+  <div class="hero__content">
+    <p class="eyebrow eyebrow--light"><span class="live-dot"></span> Cardiologia · Gilberto Salomão · Lago Sul</p>
+    <h1 class="hero__title">
+      <span class="line"><span>Cuidar do coração</span></span>
+      <span class="line"><span>é encontrar o</span></span>
+      <span class="line"><span><em>ritmo certo.</em></span></span>
+    </h1>
+    <p class="hero__lead">Consultas e exames cardiológicos, ultrassonografia e avaliação pré-operatória em um espaço amplo e acolhedor. Agende na mesma semana e receba seus resultados em até 72 horas.</p>
+    <div class="hero__ctas">
+      <button class="btn btn--gold js-open-form" type="button">Agendar pelo WhatsApp <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a href="#cardiologia" class="btn btn--ghost-light">Conhecer os exames</a>
+    </div>
+  </div>
+
+  <aside class="monitor-card" aria-label="Indicador de prazo">
+    <div class="monitor-card__top">
+      <span class="monitor-card__label">Prazo MedLago</span>
+      <svg class="monitor-card__heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 5 6.4 5c2 0 3.3 1.1 4 2.2h3.2C14.3 6.1 15.6 5 17.6 5 21 5 23 8.4 21.6 11.7 19.5 16.4 12 21 12 21z"/></svg>
+    </div>
+    <div class="monitor-card__value"><span class="js-count" data-to="72">0</span><small>h</small></div>
+    <p>no máximo, entre o agendamento e o seu resultado.</p>
+    <svg class="monitor-card__trace" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M0 26 H52 L60 26 L66 8 L74 36 L80 20 L86 26 H128 L136 26 L142 8 L150 36 L156 20 L162 26 H200"/></svg>
+  </aside>
+
+  <div class="status-chip" id="statusChip">
+    <span class="status-chip__dot"></span>
+    <span class="status-chip__text">Seg a Sex · 9h às 18h</span>
+  </div>
+
+  <a href="#manifesto" class="hero__scroll" aria-label="Rolar">
+    <span>role</span><i></i>
+  </a>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>Consulta na mesma semana</span><svg><use href="#waves"/></svg>
+    <span>Resultados em até 72h</span><svg><use href="#waves"/></svg>
+    <span>+40 convênios</span><svg><use href="#waves"/></svg>
+    <span>Ecocardiograma · Holter · MAPA</span><svg><use href="#waves"/></svg>
+    <span>Teste ergométrico e cardiopulmonar</span><svg><use href="#waves"/></svg>
+    <span>Ultrassonografia completa</span><svg><use href="#waves"/></svg>
+    <span>Consulta na mesma semana</span><svg><use href="#waves"/></svg>
+    <span>Resultados em até 72h</span><svg><use href="#waves"/></svg>
+    <span>+40 convênios</span><svg><use href="#waves"/></svg>
+    <span>Ecocardiograma · Holter · MAPA</span><svg><use href="#waves"/></svg>
+    <span>Teste ergométrico e cardiopulmonar</span><svg><use href="#waves"/></svg>
+    <span>Ultrassonografia completa</span><svg><use href="#waves"/></svg>
+  </div>
+</div>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="manifesto" id="manifesto">
+  <div class="container manifesto__grid">
+    <p class="eyebrow">Nosso jeito de cuidar</p>
+    <div>
+      <p class="manifesto__text js-fill-text">Cada coração tem seu próprio ritmo. Por isso, nosso cuidado começa pela escuta: um atendimento holístico, personalizado e focado na saúde cardiovascular integral de quem confia em nós.</p>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <span class="pillar__num">01</span>
+          <h3>Escuta sem pressa</h3>
+          <p>Atendimento personalizado, que olha para você por inteiro — e não só para o exame.</p>
+        </article>
+        <article class="pillar reveal" style="--d:.12s">
+          <span class="pillar__num">02</span>
+          <h3>Tecnologia de ponta</h3>
+          <p>Equipamentos modernos para diagnósticos precisos, conduzidos por especialistas qualificados.</p>
+        </article>
+        <article class="pillar reveal" style="--d:.24s">
+          <span class="pillar__num">03</span>
+          <h3>Agilidade real</h3>
+          <p>Consulta na mesma semana da ligação e resultados em até 72 horas.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARDIO MONITOR ============ -->
+<section class="cardio" id="cardiologia">
+  <div class="container">
+    <header class="section-head section-head--light">
+      <p class="eyebrow eyebrow--light">Cardiologia</p>
+      <h2>Um monitor completo <em>para o seu coração.</em></h2>
+      <p>Toque em cada batimento para conhecer os exames e consultas que realizamos — do eletrocardiograma ao teste cardiopulmonar.</p>
+    </header>
+
+    <div class="monitor" id="monitor">
+      <div class="monitor__screen">
+        <div class="monitor__hud">
+          <span><i class="rec"></i> MEDLAGO · CARDIO</span>
+          <span class="monitor__bpm"><b id="bpm">72</b> bpm</span>
+          <span class="monitor__hud-right">II · 25mm/s</span>
+        </div>
+        <div class="monitor__grid"></div>
+        <svg class="monitor__trace" id="monitorTrace" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+          <path class="trace-bg" id="traceBg" d=""/>
+          <path class="trace-fg" id="traceFg" d=""/>
+        </svg>
+        <div class="monitor__nodes" id="monitorNodes"></div>
+        <div class="monitor__scan" id="monitorScan"></div>
+      </div>
+
+      <div class="monitor__panel">
+        <div class="monitor__tabs" role="tablist" id="monitorTabs"></div>
+        <article class="monitor__detail" id="monitorDetail" aria-live="polite"></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RISCO CIRÚRGICO / CHECK-UP ============ -->
+<section class="duo">
+  <div class="container duo__grid">
+    <article class="duo__card duo__card--photo reveal">
+      <div class="duo__img"><img src="assets/img/consulta.png" alt="Médica auscultando paciente sorridente" loading="lazy"></div>
+      <div class="duo__body">
+        <p class="eyebrow">Risco cirúrgico</p>
+        <h3>Vai passar por uma cirurgia? <em>Comece pelo coração.</em></h3>
+        <p>A avaliação cardiológica pré-operatória analisa o seu histórico, exames e condições clínicas para que a equipe cirúrgica tenha segurança em cada etapa.</p>
+        <ul class="ticks">
+          <li>Consulta e exames no mesmo lugar</li>
+          <li>Laudo e parecer para o seu cirurgião</li>
+          <li>Agilidade para não atrasar sua cirurgia</li>
+        </ul>
+        <button class="link-arrow js-open-form" data-preset="risco" type="button">Agendar avaliação <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </article>
+    <article class="duo__card duo__card--dark reveal" style="--d:.15s">
+      <svg class="duo__waves"><use href="#waves"/></svg>
+      <p class="eyebrow eyebrow--light">Check-up cardiológico</p>
+      <h3>Prevenção é o batimento <em>mais importante.</em></h3>
+      <p>Um olhar completo sobre a sua saúde cardiovascular: consulta, exames direcionados e orientações para manter o coração em equilíbrio — antes que ele precise pedir atenção.</p>
+      <div class="duo__stats">
+        <div><b>1</b><span>endereço para<br>consulta e exames</span></div>
+        <div><b>72h</b><span>para receber<br>seus resultados</span></div>
+      </div>
+      <button class="btn btn--gold js-open-form" data-preset="checkup" type="button">Quero fazer meu check-up</button>
+    </article>
+  </div>
+</section>
+
+<!-- ============ ULTRASSOM / SONAR ============ -->
+<section class="sonar-sec" id="ultrassom">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Exames de imagem</p>
+      <h2>Ultrassonografia que <em>enxerga com delicadeza.</em></h2>
+      <p>Além da cardiologia, realizamos uma linha completa de ultrassonografias — com e sem doppler — e procedimentos guiados por imagem.</p>
+    </header>
+
+    <div class="sonar">
+      <div class="sonar__visual">
+        <canvas id="sonarCanvas" aria-hidden="true"></canvas>
+        <div class="sonar__readout">
+          <span>MEDLAGO · US</span>
+          <span id="sonarArea">ABDOME</span>
+        </div>
+      </div>
+      <div class="sonar__content">
+        <div class="sonar__tabs" role="tablist" id="sonarTabs"></div>
+        <ul class="sonar__list" id="sonarList"></ul>
+        <button class="btn btn--navy js-open-form" data-preset="ultrassom" type="button">Agendar ultrassonografia</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JORNADA 72H ============ -->
+<section class="journey" id="jornada">
+  <div class="container journey__grid">
+    <div class="journey__sticky">
+      <p class="eyebrow eyebrow--light">Como funciona</p>
+      <h2>Do primeiro “oi” ao resultado, <em>em até 72 horas.</em></h2>
+      <div class="dial" aria-hidden="true">
+        <svg viewBox="0 0 220 220">
+          <circle class="dial__track" cx="110" cy="110" r="96"/>
+          <circle class="dial__fill" id="dialFill" cx="110" cy="110" r="96"/>
+          <g class="dial__ticks" id="dialTicks"></g>
+        </svg>
+        <div class="dial__center">
+          <b id="dialNum">0</b><span>horas</span>
+        </div>
+      </div>
+    </div>
+    <ol class="journey__steps">
+      <li class="jstep" data-h="0">
+        <span class="jstep__time">Hora 0</span>
+        <h3>Você chama a gente</h3>
+        <p>Responda nossa triagem rápida e fale direto com a recepção pelo WhatsApp. Sem fila de espera ao telefone.</p>
+      </li>
+      <li class="jstep" data-h="12">
+        <span class="jstep__time">Mesma semana</span>
+        <h3>Seu horário é reservado</h3>
+        <p>Consultas agendadas na mesma semana do contato, com orientações de preparo enviadas para você.</p>
+      </li>
+      <li class="jstep" data-h="36">
+        <span class="jstep__time">No dia</span>
+        <h3>Atendimento no Lago Sul</h3>
+        <p>Você é recebido em um espaço amplo e sofisticado no Gilberto Salomão, com conforto do começo ao fim.</p>
+      </li>
+      <li class="jstep" data-h="72">
+        <span class="jstep__time">Até 72h</span>
+        <h3>Resultado em mãos</h3>
+        <p>Seus exames ficam prontos em até 72 horas, para que o próximo passo do seu cuidado aconteça sem espera.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ ESPAÇO / LAKE GALLERY ============ -->
+<section class="space" id="espaco">
+  <div class="container space__head">
+    <div>
+      <p class="eyebrow">O espaço</p>
+      <h2>Um lago de calma <em>no meio da rotina.</em></h2>
+    </div>
+    <p>Parede verde viva, luz natural e materiais nobres. Projetamos cada canto para que a sua espera seja, também, um momento de pausa. Arraste para explorar.</p>
+  </div>
+  <div class="lake" id="lake">
+    <div class="lake__track" id="lakeTrack">
+      <figure class="lake__item lake__item--wide"><img src="assets/img/salao.jpg" alt="Salão de espera com parede verde" loading="lazy" draggable="false"><figcaption>Recepção principal</figcaption></figure>
+      <figure class="lake__item"><img src="assets/img/equipe.jpg" alt="Equipe MedLago em frente ao logo" loading="lazy" draggable="false"><figcaption>Nossa equipe</figcaption></figure>
+      <figure class="lake__item lake__item--wide"><img src="assets/img/lounge.jpg" alt="Lounge com sofás e luz natural" loading="lazy" draggable="false"><figcaption>Lounge</figcaption></figure>
+      <figure class="lake__item lake__item--wide"><img src="assets/img/parede-verde.jpg" alt="Parede verde com logo dourado" loading="lazy" draggable="false"><figcaption>Jardim vertical</figcaption></figure>
+      <figure class="lake__item"><img src="assets/img/atendimento.jpg" alt="Atendimento na recepção" loading="lazy" draggable="false"><figcaption>Acolhimento</figcaption></figure>
+      <figure class="lake__item lake__item--wide"><img src="assets/img/balcao.jpg" alt="Balcão de recepção" loading="lazy" draggable="false"><figcaption>Balcão de atendimento</figcaption></figure>
+      <figure class="lake__item lake__item--wide"><img src="assets/img/salao-2.jpg" alt="Sala de espera ampla" loading="lazy" draggable="false"><figcaption>Espaço amplo</figcaption></figure>
+    </div>
+  </div>
+  <div class="container space__foot">
+    <div class="drag-hint"><span></span> arraste</div>
+    <div class="space__progress"><i id="lakeProgress"></i></div>
+  </div>
+</section>
+
+<!-- ============ CONVÊNIOS ============ -->
+<section class="conv" id="convenios">
+  <div class="container conv__grid">
+    <div class="conv__big">
+      <span class="conv__plus">+</span><span class="js-count" data-to="40">0</span>
+      <p>convênios aceitos</p>
+    </div>
+    <div class="conv__copy">
+      <p class="eyebrow">Convênios</p>
+      <h2>Seu plano provavelmente <em>já está com a gente.</em></h2>
+      <p>Atendemos mais de 40 convênios, entre eles planos de servidores e instituições do Distrito Federal. Digite o seu e confirmamos na hora.</p>
+      <form class="conv__check" id="convCheck" autocomplete="off">
+        <label for="convInput" class="sr-only">Nome do seu convênio</label>
+        <input id="convInput" type="text" placeholder="Digite o nome do seu convênio" list="convList">
+        <button class="btn btn--navy" type="submit">Verificar</button>
+      </form>
+      <p class="conv__msg" id="convMsg" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="conv__marquee" aria-label="Alguns convênios atendidos">
+    <div class="conv__track">
+      <img src="assets/conv/tjdft.jpg" alt="Pró-Saúde TJDFT"><img src="assets/conv/inas.jpg" alt="INAS"><img src="assets/conv/plan-assiste.jpg" alt="Plan-Assiste"><img src="assets/conv/saude-caixa.jpg" alt="Saúde Caixa"><img src="assets/conv/sis-senado.jpg" alt="SIS Senado Federal"><img src="assets/conv/saude-brb.jpg" alt="Saúde BRB">
+      <img src="assets/conv/tjdft.jpg" alt=""><img src="assets/conv/inas.jpg" alt=""><img src="assets/conv/plan-assiste.jpg" alt=""><img src="assets/conv/saude-caixa.jpg" alt=""><img src="assets/conv/sis-senado.jpg" alt=""><img src="assets/conv/saude-brb.jpg" alt="">
+    </div>
+  </div>
+  <datalist id="convList">
+    <option value="Pró-Saúde TJDFT"><option value="INAS / GDF Saúde"><option value="Plan-Assiste (MPU)"><option value="Saúde Caixa"><option value="SIS Senado Federal"><option value="Saúde BRB">
+  </datalist>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq">
+  <div class="container faq__grid">
+    <div>
+      <p class="eyebrow">Dúvidas frequentes</p>
+      <h2>Antes de você <em>perguntar.</em></h2>
+      <p class="faq__aside">Não encontrou o que procurava? Nossa equipe responde pelo WhatsApp em horário comercial.</p>
+      <button class="link-arrow js-open-form" type="button">Falar com a recepção <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="faq__list">
+      <details class="qa"><summary>Em quanto tempo consigo uma consulta?<span></span></summary><p>Trabalhamos para agendar a sua consulta cardiológica na mesma semana do seu contato.</p></details>
+      <details class="qa"><summary>Quando recebo o resultado dos exames?<span></span></summary><p>O agendamento e o resultado dos exames acontecem em até 72 horas.</p></details>
+      <details class="qa"><summary>Vocês atendem o meu convênio?<span></span></summary><p>Aceitamos mais de 40 convênios. Informe o seu na triagem ou no verificador acima e confirmamos para você.</p></details>
+      <details class="qa"><summary>Fazem avaliação de risco cirúrgico?<span></span></summary><p>Sim. Realizamos a avaliação cardiológica pré-operatória, com consulta e exames necessários no mesmo endereço.</p></details>
+      <details class="qa"><summary>Preciso de algum preparo para os exames?<span></span></summary><p>Alguns exames pedem preparo específico (como jejum ou roupas confortáveis para o teste de esforço). Ao agendar, nossa equipe envia todas as orientações para você.</p></details>
+      <details class="qa"><summary>Qual é o horário de funcionamento?<span></span></summary><p>De segunda a sexta-feira, das 9h às 18h, no Shopping Gilberto Salomão, Lago Sul.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="contact" id="contato">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <p class="eyebrow eyebrow--light">Onde estamos</p>
+      <h2>No coração <em>do Lago Sul.</em></h2>
+      <ul class="contact__list">
+        <li><span>Endereço</span>Shopping Gilberto Salomão<br>SHIS QI 05, Bloco F, Loja 47<br>Lago Sul, Brasília – DF · 71615-560</li>
+        <li><span>Telefone</span><a href="tel:+556138770384">(61) 3877-0384</a></li>
+        <li><span>Horário</span>Segunda a sexta · 9h às 18h <em class="open-now" id="openNow"></em></li>
+      </ul>
+      <div class="contact__ctas">
+        <button class="btn btn--gold js-open-form" type="button">Agendar pelo WhatsApp</button>
+        <a class="btn btn--ghost-light" href="https://www.google.com/maps/search/?api=1&query=MedLago+Gilberto+Salom%C3%A3o+Lago+Sul+Bras%C3%ADlia" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+    <div class="contact__map">
+      <iframe title="Mapa MedLago" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Shopping+Gilberto+Salom%C3%A3o+SHIS+QI+05+Lago+Sul+Bras%C3%ADlia&output=embed"></iframe>
+      <div class="contact__pin"><svg><use href="#waves"/></svg> MedLago</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="finale">
+  <svg class="finale__waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path class="fw fw1" d=""/><path class="fw fw2" d=""/><path class="fw fw3" d=""/>
+  </svg>
+  <div class="container finale__inner">
+    <svg class="finale__mark"><use href="#waves"/></svg>
+    <h2>Seu coração merece ser <em>ouvido com calma.</em></h2>
+    <p>Responda cinco perguntas rápidas e fale com a nossa recepção já com tudo encaminhado.</p>
+    <button class="btn btn--gold btn--lg js-open-form" type="button">Começar minha triagem</button>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <a href="#topo" class="brand brand--footer"><svg class="brand__mark"><use href="#waves"/></svg><span class="brand__word">MEDLAGO</span></a>
+    <p>Cardiologia e exames de imagem · Gilberto Salomão, Lago Sul · Brasília – DF</p>
+    <p class="footer__small">© <span id="year"></span> MedLago. Todos os direitos reservados. · Proposta de site por Concept Agência</p>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<button class="wa-float js-open-form" type="button" aria-label="Agendar pelo WhatsApp">
+  <span class="wa-float__ring"></span><span class="wa-float__ring r2"></span>
+  <svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.9 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.2 16 5.2s11 4.7 11 10.6-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+  <span class="wa-float__tip">Agende em 1 minuto</span>
+</button>
+
+<!-- ============ TRIAGEM MODAL ============ -->
+<div class="tri" id="tri" aria-hidden="true">
+  <div class="tri__backdrop" data-close></div>
+  <div class="tri__dialog" role="dialog" aria-modal="true" aria-labelledby="triTitle">
+    <button class="tri__close" type="button" aria-label="Fechar" data-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+
+    <aside class="tri__side">
+      <div class="brand brand--tri"><svg class="brand__mark"><use href="#waves"/></svg><span class="brand__word">MEDLAGO</span></div>
+      <p class="tri__kicker">Triagem de agendamento</p>
+      <h2 id="triTitle">Vamos encontrar o <em>seu horário.</em></h2>
+
+      <div class="tri__ecg" aria-hidden="true">
+        <svg viewBox="0 0 300 60" preserveAspectRatio="none">
+          <path class="tri__ecg-bg" d="M0 34 H40 L48 34 L54 14 L62 50 L68 28 L74 34 H100 L108 34 L114 14 L122 50 L128 28 L134 34 H160 L168 34 L174 14 L182 50 L188 28 L194 34 H220 L228 34 L234 14 L242 50 L248 28 L254 34 H300"/>
+          <path class="tri__ecg-fg" id="triEcg" d="M0 34 H40 L48 34 L54 14 L62 50 L68 28 L74 34 H100 L108 34 L114 14 L122 50 L128 28 L134 34 H160 L168 34 L174 14 L182 50 L188 28 L194 34 H220 L228 34 L234 14 L242 50 L248 28 L254 34 H300"/>
+        </svg>
+        <div class="tri__step-label"><span id="triStepNum">1</span> de 5 batimentos</div>
+      </div>
+
+      <div class="tri__summary" id="triSummary">
+        <p class="tri__summary-title">Seu resumo</p>
+        <ul id="triSummaryList"><li class="muted">Suas respostas aparecem aqui.</li></ul>
+      </div>
+      <p class="tri__trust"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg> Seus dados são usados apenas para o agendamento.</p>
+    </aside>
+
+    <div class="tri__main">
+      <form id="triForm" novalidate>
+        <!-- STEP 1 -->
+        <fieldset class="tri__step is-active" data-step="1">
+          <legend>Como podemos cuidar de você?</legend>
+          <p class="tri__hint">Escolha a opção que mais combina com o que você procura.</p>
+          <div class="opts opts--cards">
+            <label class="opt"><input type="radio" name="servico" value="Consulta cardiológica"><span class="opt__ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-8.7C1.7 8.2 3.6 5 6.8 5c1.9 0 3.1 1 3.8 2.1M12 20s7-4.3 9-8.7C22.3 8.2 20.4 5 17.2 5c-1.9 0-3.1 1-3.8 2.1"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg></span><span class="opt__t">Consulta cardiológica</span><span class="opt__d">Avaliação com cardiologista</span></label>
+            <label class="opt"><input type="radio" name="servico" value="Exames do coração"><span class="opt__ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M6 12h3l1.5-3 2 6 1.5-3H18"/></svg></span><span class="opt__t">Exames do coração</span><span class="opt__d">ECG, eco, Holter, MAPA…</span></label>
+            <label class="opt"><input type="radio" name="servico" value="Ultrassonografia"><span class="opt__ico"><svg viewBox="0 0 24 24"><path d="M12 4L4 18a12 12 0 0016 0L12 4z"/><path d="M8.5 13.5a5 5 0 007 0"/></svg></span><span class="opt__t">Ultrassonografia</span><span class="opt__d">Exames de imagem</span></label>
+            <label class="opt"><input type="radio" name="servico" value="Risco cirúrgico"><span class="opt__ico"><svg viewBox="0 0 24 24"><path d="M9 3h6v4H9z"/><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 13l2 2 4-4"/></svg></span><span class="opt__t">Risco cirúrgico</span><span class="opt__d">Avaliação pré-operatória</span></label>
+            <label class="opt"><input type="radio" name="servico" value="Check-up cardiológico"><span class="opt__ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span class="opt__t">Check-up cardiológico</span><span class="opt__d">Prevenção completa</span></label>
+          </div>
+        </fieldset>
+
+        <!-- STEP 2 (dynamic) -->
+        <fieldset class="tri__step" data-step="2">
+          <legend id="step2Title">Conte um pouco mais</legend>
+          <p class="tri__hint" id="step2Hint">Isso ajuda nossa recepção a preparar seu atendimento.</p>
+          <div class="opts opts--chips" id="step2Opts"></div>
+        </fieldset>
+
+        <!-- STEP 3 -->
+        <fieldset class="tri__step" data-step="3">
+          <legend>Como será o atendimento?</legend>
+          <p class="tri__hint">Aceitamos mais de 40 convênios.</p>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="pagamento" value="Convênio"><span>Convênio</span></label>
+            <label><input type="radio" name="pagamento" value="Particular"><span>Particular</span></label>
+            <i class="seg__pill"></i>
+          </div>
+          <div class="field field--conv" id="convField">
+            <input type="text" id="triConv" name="convenio" placeholder=" " list="convList" autocomplete="off">
+            <label for="triConv">Qual é o seu convênio?</label>
+          </div>
+        </fieldset>
+
+        <!-- STEP 4 -->
+        <fieldset class="tri__step" data-step="4">
+          <legend>Quando fica melhor para você?</legend>
+          <p class="tri__hint">Atendemos de segunda a sexta, das 9h às 18h.</p>
+          <p class="tri__sub">Período preferido</p>
+          <div class="opts opts--chips">
+            <label class="chip"><input type="radio" name="periodo" value="Manhã"><span>☀︎ Manhã</span></label>
+            <label class="chip"><input type="radio" name="periodo" value="Tarde"><span>◐ Tarde</span></label>
+            <label class="chip"><input type="radio" name="periodo" value="Qualquer horário"><span>Qualquer horário</span></label>
+          </div>
+          <p class="tri__sub">Para quando?</p>
+          <div class="opts opts--chips">
+            <label class="chip"><input type="radio" name="prazo" value="O quanto antes"><span>O quanto antes</span></label>
+            <label class="chip"><input type="radio" name="prazo" value="Nos próximos dias"><span>Nos próximos dias</span></label>
+            <label class="chip"><input type="radio" name="prazo" value="Sem pressa"><span>Sem pressa</span></label>
+          </div>
+        </fieldset>
+
+        <!-- STEP 5 -->
+        <fieldset class="tri__step" data-step="5">
+          <legend>Para quem é o atendimento?</legend>
+          <p class="tri__hint">Último passo — vamos levar tudo pronto para o WhatsApp.</p>
+          <div class="field">
+            <input type="text" id="triNome" name="nome" placeholder=" " autocomplete="name">
+            <label for="triNome">Nome completo</label>
+          </div>
+          <div class="field">
+            <input type="tel" id="triTel" name="telefone" placeholder=" " autocomplete="tel" inputmode="tel">
+            <label for="triTel">WhatsApp com DDD</label>
+          </div>
+          <div class="field">
+            <textarea id="triObs" name="obs" rows="2" placeholder=" "></textarea>
+            <label for="triObs">Algo que devemos saber? (opcional)</label>
+          </div>
+          <label class="consent"><input type="checkbox" id="triConsent"><span></span>Autorizo a MedLago a entrar em contato pelo WhatsApp para o meu agendamento.</label>
+        </fieldset>
+
+        <p class="tri__error" id="triError" role="alert"></p>
+
+        <div class="tri__nav">
+          <button type="button" class="btn btn--text" id="triBack">Voltar</button>
+          <button type="button" class="btn btn--navy" id="triNext">Continuar <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="tri__done" id="triDone" hidden>
+        <svg class="done__ecg" viewBox="0 0 320 120" aria-hidden="true">
+          <path class="done__line" d="M0 70 H70 L80 70 L88 40 L98 96 L106 58 L112 70 H140 L166 92 L232 22"/>
+          <circle class="done__ring" cx="190" cy="62" r="52"/>
+        </svg>
+        <h3>Tudo certo, <em id="doneName">obrigado</em>!</h3>
+        <p>Abrimos o WhatsApp da MedLago com a sua triagem pronta. É só enviar a mensagem e nossa recepção confirma o seu horário.</p>
+        <div class="done__actions">
+          <a class="btn btn--wa" id="doneWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3z"/></svg> Ir para o WhatsApp</a>
+          <button class="btn btn--outline" type="button" id="doneRedo"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg> Refazer formulário</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
